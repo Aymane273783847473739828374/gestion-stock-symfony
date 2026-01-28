@@ -1,0 +1,160 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 230px;
+            background: linear-gradient(180deg, #1e293b, #0f172a);
+            color: #fff;
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar .role {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 6px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .role-admin {
+            background: #ef4444;
+        }
+
+        .role-user {
+            background: #3b82f6;
+        }
+
+        .sidebar a {
+            color: #e5e7eb;
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .sidebar .logout {
+            margin-top: auto;
+        }
+
+        .sidebar .logout a {
+            background: #334155;
+            text-align: center;
+        }
+
+        /* ===== MAIN ===== */
+        .main {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .header {
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+            color: #1e293b;
+        }
+
+        .content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .welcome {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .user-name {
+            font-size: 18px;
+            color: #475569;
+        }
+    </style>
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2>GES-STOCK</h2>
+
+            {% if is_granted('ROLE_ADMIN') %}
+                <div class="role role-admin">ADMINISTRATEUR</div>
+            {% else %}
+                <div class="role role-user">UTILISATEUR</div>
+            {% endif %}
+
+            <a href="#">🏠 Dashboard</a>
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="#">⚙️ Administration</a>
+            {% endif %}
+
+            <div class="logout">
+                <a href="{{ path('logout') }}">🚪 Se déconnecter</a>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main">
+            <div class="header">
+                <h1>Tableau de bord</h1>
+            </div>
+
+            <div class="content">
+                <div class="welcome">
+                    {% if is_granted('ROLE_ADMIN') %}
+                        Bienvenue Administrateur 👋
+                    {% else %}
+                        Bienvenue 👋
+                    {% endif %}
+                </div>
+
+                <div class="user-name">
+                    {{ app.user.nom }} {{ app.user.prenom }}
+                </div>
+
+                <p style="margin-top:20px;color:#64748b;">
+                    Vous êtes connecté en toute sécurité.
+                </p>
+            </div>
+        </main>
+
+    </div>
+{% endblock %}

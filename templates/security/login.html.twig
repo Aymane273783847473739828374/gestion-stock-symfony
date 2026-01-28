@@ -1,0 +1,152 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion | Gestion Stock{% endblock %}
+
+{% block body %}
+    <style>
+        body {
+            background: linear-gradient(135deg, #74ebd5, #9face6);
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .site-title {
+            text-align: center;
+            padding-top: 40px;
+            font-size: 32px;
+            font-weight: bold;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .login-container {
+            max-width: 420px;
+            margin: 40px auto;
+            padding: 40px;
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .login-container h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 14px;
+            color: #555;
+            user-select: none;
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 12px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-container button:hover {
+            background: #1a252f;
+        }
+
+        .error-message {
+            background: #e74c3c;
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #777;
+        }
+    </style>
+
+    <div class="site-title">
+        Gestion de Stock
+    </div>
+
+    <div class="login-container">
+
+        <h1>Connexion</h1>
+
+        {% if error %}
+            <div class="error-message">
+                {{ error.messageKey|trans(error.messageData, 'security') }}
+            </div>
+        {% endif %}
+
+        <form method="post" autocomplete="off">
+
+            <input
+                type="email"
+                name="_username"
+                value="{{ last_username|e }}"
+                placeholder="Adresse email"
+                required
+                autofocus
+            >
+
+            <div class="password-wrapper">
+                <input
+                    type="password"
+                    name="_password"
+                    id="password"
+                    placeholder="Mot de passe"
+                    required
+                >
+                <span class="toggle-password" onclick="togglePassword()">👁</span>
+            </div>
+
+            <input
+                type="hidden"
+                name="_csrf_token"
+                value="{{ csrf_token('authenticate') }}"
+            >
+
+            <button type="submit">Se connecter</button>
+        </form>
+
+        <div class="footer-text">
+            Accès sécurisé • © {{ "now"|date("Y") }}
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const pwd = document.getElementById('password');
+            pwd.type = pwd.type === 'password' ? 'text' : 'password';
+        }
+    </script>
+{% endblock %}
